@@ -7,7 +7,7 @@ import { TimespanSelection } from "@/components/timespan-selection";
 import { FortuneResults } from "@/components/fortune-results";
 import { FortuneResult, FortuneRequest } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
-import { Moon, Star, Wand2 } from "lucide-react";
+import { Hexagon, Star, Wand2, Hash, Zap } from "lucide-react";
 
 type AppState = 'form' | 'category' | 'timespan' | 'results';
 
@@ -113,10 +113,10 @@ export default function Home() {
             <p className="text-slate-300 text-lg md:text-xl">
               Discover your destiny through ancient wisdom
             </p>
-            <div className="flex justify-center items-center mt-4 space-x-6 text-sm text-slate-400">
+            <div className="flex justify-center items-center mt-4 space-x-4 text-sm text-slate-400 flex-wrap">
               <span className="flex items-center">
-                <Moon className="mr-2 h-4 w-4 text-cosmic-gold" />
-                토정비결
+                <Hexagon className="mr-2 h-4 w-4 text-cosmic-gold" />
+                I Ching
               </span>
               <span className="flex items-center">
                 <Star className="mr-2 h-4 w-4 text-cosmic-gold" />
@@ -125,6 +125,14 @@ export default function Home() {
               <span className="flex items-center">
                 <Wand2 className="mr-2 h-4 w-4 text-cosmic-gold" />
                 Tarot
+              </span>
+              <span className="flex items-center">
+                <Hash className="mr-2 h-4 w-4 text-cosmic-gold" />
+                Numerology
+              </span>
+              <span className="flex items-center">
+                <Zap className="mr-2 h-4 w-4 text-cosmic-gold" />
+                Runes
               </span>
             </div>
           </div>

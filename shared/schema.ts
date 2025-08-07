@@ -17,7 +17,7 @@ export const fortuneReadings = pgTable("fortune_readings", {
   birthLocation: text("birth_location"),
   category: text("category").notNull(), // money, life, love, job, problem, all
   timespan: text("timespan").notNull(), // week, month, year
-  scores: jsonb("scores").notNull(), // { tojeong: number, astrology: number, tarot: number }
+  scores: jsonb("scores").notNull(), // { iching: number, astrology: number, tarot: number, numerology: number, runes: number }
   dailyScores: jsonb("daily_scores").notNull(), // Array of { date: string, score: number, insights: string }
   insights: jsonb("insights").notNull(), // { bestDay: string, challengeDay: string, weeklyAdvice: string }
   createdAt: timestamp("created_at").defaultNow(),
@@ -55,9 +55,11 @@ export interface DailyScore {
 }
 
 export interface FortuneScores {
-  tojeong: number;
+  iching: number;
   astrology: number;
   tarot: number;
+  numerology: number;
+  runes: number;
   average: number;
 }
 

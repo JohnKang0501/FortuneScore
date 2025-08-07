@@ -10,9 +10,11 @@ import {
   Share, 
   RefreshCw, 
   Bookmark,
-  Moon,
+  Hexagon,
   Star,
-  Wand2
+  Wand2,
+  Hash,
+  Zap
 } from "lucide-react";
 
 interface FortuneResultsProps {
@@ -66,12 +68,12 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
           </div>
 
           {/* Fortune Methods Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
             <div className="text-center p-4 glass-dark rounded-xl border border-white/10">
-              <Moon className="h-8 w-8 text-cosmic-gold mb-2 mx-auto" />
-              <h4 className="font-semibold text-white">토정비결</h4>
-              <p className={`text-2xl font-bold ${getScoreColor(scores.tojeong)}`}>
-                {scores.tojeong}
+              <Hexagon className="h-8 w-8 text-cosmic-gold mb-2 mx-auto" />
+              <h4 className="font-semibold text-white">I Ching</h4>
+              <p className={`text-2xl font-bold ${getScoreColor(scores.iching)}`}>
+                {scores.iching}
               </p>
             </div>
             <div className="text-center p-4 glass-dark rounded-xl border border-white/10">
@@ -86,6 +88,20 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
               <h4 className="font-semibold text-white">Tarot</h4>
               <p className={`text-2xl font-bold ${getScoreColor(scores.tarot)}`}>
                 {scores.tarot}
+              </p>
+            </div>
+            <div className="text-center p-4 glass-dark rounded-xl border border-white/10">
+              <Hash className="h-8 w-8 text-cosmic-gold mb-2 mx-auto" />
+              <h4 className="font-semibold text-white">Numerology</h4>
+              <p className={`text-2xl font-bold ${getScoreColor(scores.numerology)}`}>
+                {scores.numerology}
+              </p>
+            </div>
+            <div className="text-center p-4 glass-dark rounded-xl border border-white/10">
+              <Zap className="h-8 w-8 text-cosmic-gold mb-2 mx-auto" />
+              <h4 className="font-semibold text-white">Runes</h4>
+              <p className={`text-2xl font-bold ${getScoreColor(scores.runes)}`}>
+                {scores.runes}
               </p>
             </div>
           </div>

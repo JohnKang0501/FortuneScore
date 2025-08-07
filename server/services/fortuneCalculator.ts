@@ -1,5 +1,7 @@
 import { FortuneRequest, FortuneResult, FortuneScores, DailyScore, FortuneInsights } from "@shared/schema";
-import { calculateTojeongScore } from "./tojeongSecret";
+import { calculateIChingScore } from "./iching";
+import { calculateNumerologyScore } from "./numerology";
+import { calculateRunesScore } from "./runes";
 import { calculateAstrologyScore } from "./astrology";
 import { calculateTarotScore } from "./tarot";
 import { addDays, addMonths, format, parseISO, startOfMonth } from "date-fns";
@@ -12,16 +14,20 @@ export class FortuneCalculator {
     const birthDateTime = parseISO(`${birthDate}T${birthTime}`);
     
     // Calculate base scores for each method
-    const tojeongScore = calculateTojeongScore(birthDateTime, category);
+    const ichingScore = calculateIChingScore(birthDateTime, category);
     const astrologyScore = calculateAstrologyScore(birthDateTime, birthLocation, category);
     const tarotScore = calculateTarotScore(birthDate, category);
+    const numerologyScore = calculateNumerologyScore(birthDateTime, category);
+    const runesScore = calculateRunesScore(birthDateTime, category);
     
-    const averageScore = Math.round((tojeongScore + astrologyScore + tarotScore) / 3);
+    const averageScore = Math.round((ichingScore + astrologyScore + tarotScore + numerologyScore + runesScore) / 5);
     
     const scores: FortuneScores = {
-      tojeong: tojeongScore,
+      iching: ichingScore,
       astrology: astrologyScore,
       tarot: tarotScore,
+      numerology: numerologyScore,
+      runes: runesScore,
       average: averageScore,
     };
 

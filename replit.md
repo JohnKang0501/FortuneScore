@@ -1,6 +1,6 @@
 # Overview
 
-This is a full-stack fortune telling application that provides personalized fortune readings based on multiple divination methods. The app combines traditional Korean divination (토정비결), Western astrology, and tarot card readings to generate comprehensive fortune predictions across different life categories and timeframes.
+This is a full-stack fortune telling application that provides personalized fortune readings based on five sacred divination methods. The app combines ancient Chinese I Ching, Western astrology, tarot cards, numerology, and Norse runes to generate comprehensive fortune predictions across different life categories and timeframes.
 
 The application features a modern React frontend with a clean, mystical UI and an Express.js backend that handles fortune calculations using sophisticated algorithms. Users can input their birth details and receive detailed fortune readings with daily scores and insights.
 
@@ -23,7 +23,7 @@ Preferred communication style: Simple, everyday language.
 - **API Design**: RESTful API with single fortune calculation endpoint
 - **Data Validation**: Zod schemas for request/response validation
 - **Storage**: In-memory storage with interface for future database integration
-- **Fortune Calculation**: Three separate calculation engines (Tojeong, Astrology, Tarot)
+- **Fortune Calculation**: Five separate calculation engines (I Ching, Astrology, Tarot, Numerology, Runes)
 
 ## Data Storage Solutions
 - **Current**: In-memory storage using Maps for development
@@ -32,16 +32,18 @@ Preferred communication style: Simple, everyday language.
 - **Migration**: Drizzle Kit for database migrations
 
 ## Fortune Calculation System
-- **Tojeong (토정비결)**: Korean traditional divination based on sexagenary cycle, five elements theory, and lunar calendar approximations
+- **I Ching (易经)**: Ancient Chinese divination using 64 hexagrams, changing lines, and elemental influences based on birth data
 - **Western Astrology**: Zodiac signs, planetary influences, house systems, and current transits
 - **Tarot**: Major Arcana cards with three-card spreads (past, present, future)
-- **Scoring**: Normalized 1-100 scoring system with weighted averages and daily variations
+- **Numerology**: Pythagorean numerology with life path numbers, expression numbers, soul urge numbers, and karmic influences
+- **Runes**: Norse Elder Futhark runic divination with past-present-future casting and seasonal influences
+- **Scoring**: Normalized 1-100 scoring system with weighted averages across all five methods and daily variations
 
 ## Application Flow
 1. **Birth Details Form**: Collects date, time, and optional location
 2. **Category Selection**: Money, Life, Love, Career, Problem, or All
 3. **Timespan Selection**: Week, Month, or Year predictions
-4. **Fortune Calculation**: Processes input through all three systems
+4. **Fortune Calculation**: Processes input through all five sacred divination systems
 5. **Results Display**: Shows scores, daily predictions, and insights
 
 ## UI/UX Design Patterns
