@@ -53,28 +53,32 @@ export function FortuneForm({ onSubmit, isLoading }: FortuneFormProps) {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="birthdate" className="text-sm font-medium text-slate-200">
-                Birth Date
+                Birth Date <span className="text-slate-400 text-xs">(YYYY-MM-DD)</span>
               </Label>
               <Input
                 type="date"
                 id="birthdate"
                 value={formData.birthDate}
                 onChange={(e) => handleChange("birthDate", e.target.value)}
-                className="bg-cosmic-slate/50 border-white/20 text-white placeholder-slate-400 focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
+                className="bg-white/90 border-white/20 text-gray-900 placeholder-slate-600 focus:ring-2 focus:ring-cosmic-gold focus:border-transparent [&::-webkit-calendar-picker-indicator]:invert-0"
+                pattern="\d{4}-\d{2}-\d{2}"
+                placeholder="YYYY-MM-DD"
                 required
               />
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="birthtime" className="text-sm font-medium text-slate-200">
-                Birth Time
+                Birth Time <span className="text-slate-400 text-xs">(24-hour format)</span>
               </Label>
               <Input
                 type="time"
                 id="birthtime"
                 value={formData.birthTime}
                 onChange={(e) => handleChange("birthTime", e.target.value)}
-                className="bg-cosmic-slate/50 border-white/20 text-white placeholder-slate-400 focus:ring-2 focus:ring-cosmic-gold focus:border-transparent"
+                className="bg-white/90 border-white/20 text-gray-900 placeholder-slate-600 focus:ring-2 focus:ring-cosmic-gold focus:border-transparent [&::-webkit-calendar-picker-indicator]:invert-0"
+                pattern="[0-9]{2}:[0-9]{2}"
+                placeholder="HH:MM"
                 required
               />
             </div>
