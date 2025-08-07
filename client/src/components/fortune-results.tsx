@@ -18,9 +18,10 @@ import {
 interface FortuneResultsProps {
   results: FortuneResult;
   onNewReading: () => void;
+  onTimespanChange: (timespan: string) => void;
 }
 
-export function FortuneResults({ results, onNewReading }: FortuneResultsProps) {
+export function FortuneResults({ results, onNewReading, onTimespanChange }: FortuneResultsProps) {
   const { scores, dailyScores, insights, category, timespan } = results;
   
   const getScoreColor = (score: number) => {
@@ -176,8 +177,47 @@ export function FortuneResults({ results, onNewReading }: FortuneResultsProps) {
             </div>
           </div>
 
+          {/* Timespan Selection Buttons */}
+          <div className="mb-8">
+            <h3 className="font-display text-xl font-semibold text-center mb-4 text-cosmic-gold">
+              Change Time Period
+            </h3>
+            <div className="flex justify-center gap-3">
+              <Button 
+                onClick={() => onTimespanChange('week')}
+                variant={timespan === 'week' ? 'default' : 'ghost'}
+                className={timespan === 'week' 
+                  ? "bg-gradient-to-r from-cosmic-gold to-cosmic-amber text-cosmic-deep font-semibold" 
+                  : "glass border-white/20 hover:bg-white/20 text-white font-semibold transition-all duration-300"
+                }
+              >
+                Week
+              </Button>
+              <Button 
+                onClick={() => onTimespanChange('month')}
+                variant={timespan === 'month' ? 'default' : 'ghost'}
+                className={timespan === 'month' 
+                  ? "bg-gradient-to-r from-cosmic-gold to-cosmic-amber text-cosmic-deep font-semibold" 
+                  : "glass border-white/20 hover:bg-white/20 text-white font-semibold transition-all duration-300"
+                }
+              >
+                Month
+              </Button>
+              <Button 
+                onClick={() => onTimespanChange('year')}
+                variant={timespan === 'year' ? 'default' : 'ghost'}
+                className={timespan === 'year' 
+                  ? "bg-gradient-to-r from-cosmic-gold to-cosmic-amber text-cosmic-deep font-semibold" 
+                  : "glass border-white/20 hover:bg-white/20 text-white font-semibold transition-all duration-300"
+                }
+              >
+                Year
+              </Button>
+            </div>
+          </div>
+
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               onClick={handleShare}
               className="bg-gradient-to-r from-cosmic-gold to-cosmic-amber hover:from-cosmic-amber hover:to-cosmic-gold text-cosmic-deep font-semibold transition-all duration-300 transform hover:scale-105"

@@ -75,6 +75,22 @@ export default function Home() {
     setFortuneResults(null);
   };
 
+  const handleTimespanChangeFromResults = (newTimespan: string) => {
+    setSelectedTimespan(newTimespan);
+    
+    if (formData && selectedCategory) {
+      const request: FortuneRequest = {
+        birthDate: formData.birthDate,
+        birthTime: formData.birthTime,
+        birthLocation: formData.birthLocation,
+        category: selectedCategory as any,
+        timespan: newTimespan as any,
+      };
+      
+      fortuneMutation.mutate(request);
+    }
+  };
+
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-cosmic-deep via-cosmic-purple to-cosmic-blue text-white overflow-x-hidden">
       
@@ -146,6 +162,7 @@ export default function Home() {
           <FortuneResults
             results={fortuneResults}
             onNewReading={handleNewReading}
+            onTimespanChange={handleTimespanChangeFromResults}
           />
         )}
 
