@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FortuneResult } from "@shared/schema";
 import { CircularProgress } from "@/components/ui/circular-progress";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, parse } from "date-fns";
 import { 
   Crown, 
   AlertTriangle, 
@@ -93,18 +93,36 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
           {/* Daily Scores Grid */}
           <div className="mb-8">
             <h3 className="font-display text-2xl font-semibold text-center mb-6 text-cosmic-gold">
-              Daily Fortune Scores
+              {timespan === 'year' ? 'Monthly' : 'Daily'} Fortune Scores
             </h3>
             
             <div className={`grid gap-4 ${
               timespan === 'week' ? 'grid-cols-2 md:grid-cols-7' :
               timespan === 'month' ? 'grid-cols-3 md:grid-cols-6 lg:grid-cols-10' :
-              'grid-cols-4 md:grid-cols-8 lg:grid-cols-12'
+              'grid-cols-2 md:grid-cols-4 lg:grid-cols-6'
             }`}>
-              {dailyScores.slice(0, timespan === 'week' ? 7 : timespan === 'month' ? 30 : 30).map((day, index) => {
-                const date = parseISO(day.date);
-                const dayName = format(date, 'EEE');
-                const dayNumber = format(date, 'd');
+              {dailyScores.slice(0, timespan === 'week' ? 7 : timespan === 'month' ? 30 : 12).map((day, index) => {
+                let date: Date;
+                let displayName: string;
+                let displayNumber: string;
+                
+                if (timespan === 'year') {
+                  // For yearly view, day.date is in "yyyy-MM" format
+                  try {
+                    date = parse(day.date, 'yyyy-MM', new Date());
+                    displayName = format(date, 'MMM');
+                    displayNumber = format(date, 'yyyy');
+                  } catch (e) {
+                    // Fallback if parsing fails
+                    displayName = day.date.split('-')[1] || 'Month';
+                    displayNumber = day.date.split('-')[0] || 'Year';
+                  }
+                } else {
+                  // For weekly/monthly view, day.date is in "yyyy-MM-dd" format  
+                  date = parseISO(day.date);
+                  displayName = format(date, 'EEE');
+                  displayNumber = format(date, 'd');
+                }
                 
                 return (
                   <div 
@@ -112,8 +130,8 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
                     className="glass-dark rounded-xl p-3 border border-white/20 hover:border-cosmic-gold/50 transition-all duration-300"
                   >
                     <div className="text-center">
-                      <p className="text-slate-400 text-xs font-medium">{dayName}</p>
-                      <p className="text-sm font-semibold text-white mb-2">{dayNumber}</p>
+                      <p className="text-slate-400 text-xs font-medium">{displayName}</p>
+                      <p className="text-sm font-semibold text-white mb-2">{displayNumber}</p>
                       <CircularProgress value={day.score} size={48} strokeWidth={3}>
                         <span className={`text-sm font-bold ${getScoreColor(day.score)}`}>
                           {day.score}
@@ -142,7 +160,17 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
                 <h4 className="font-semibold text-xl text-green-400">Best Day</h4>
               </div>
               <p className="text-lg font-semibold text-white mb-2">
-                {format(parseISO(bestDay.date), "EEEE, MMMM do")}
+                {timespan === 'year' 
+                  ? (() => {
+                      try {
+                        const parsedDate = parse(bestDay.date, 'yyyy-MM', new Date());
+                        return format(parsedDate, "MMMM yyyy");
+                      } catch (e) {
+                        return bestDay.date; // Fallback to original date string
+                      }
+                    })()
+                  : format(parseISO(bestDay.date), "EEEE, MMMM do")
+                }
               </p>
               <p className="text-slate-300">
                 {insights.bestDayDescription}
@@ -156,7 +184,17 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
                 <h4 className="font-semibold text-xl text-orange-400">Day to Be Cautious</h4>
               </div>
               <p className="text-lg font-semibold text-white mb-2">
-                {format(parseISO(challengeDay.date), "EEEE, MMMM do")}
+                {timespan === 'year' 
+                  ? (() => {
+                      try {
+                        const parsedDate = parse(challengeDay.date, 'yyyy-MM', new Date());
+                        return format(parsedDate, "MMMM yyyy");
+                      } catch (e) {
+                        return challengeDay.date; // Fallback to original date string
+                      }
+                    })()
+                  : format(parseISO(challengeDay.date), "EEEE, MMMM do")
+                }
               </p>
               <p className="text-slate-300">
                 {insights.challengeDayDescription}

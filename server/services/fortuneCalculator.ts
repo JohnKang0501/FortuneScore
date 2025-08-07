@@ -2,7 +2,7 @@ import { FortuneRequest, FortuneResult, FortuneScores, DailyScore, FortuneInsigh
 import { calculateTojeongScore } from "./tojeongSecret";
 import { calculateAstrologyScore } from "./astrology";
 import { calculateTarotScore } from "./tarot";
-import { addDays, format, parseISO } from "date-fns";
+import { addDays, addMonths, format, parseISO, startOfMonth } from "date-fns";
 
 export class FortuneCalculator {
   static async calculateFortune(request: FortuneRequest): Promise<FortuneResult> {
@@ -25,8 +25,10 @@ export class FortuneCalculator {
       average: averageScore,
     };
 
-    // Generate daily scores based on timespan
-    const dailyScores = this.generateDailyScores(scores, timespan, category);
+    // Generate scores based on timespan
+    const dailyScores = timespan === 'year' 
+      ? this.generateMonthlyScores(scores, category)
+      : this.generateDailyScores(scores, timespan, category);
     
     // Generate insights
     const insights = this.generateInsights(dailyScores, category, timespan);
@@ -45,7 +47,7 @@ export class FortuneCalculator {
     timespan: string,
     category: string
   ): DailyScore[] {
-    const days = timespan === "week" ? 7 : timespan === "month" ? 30 : 365;
+    const days = timespan === "week" ? 7 : 30; // Remove year case as it's handled separately
     const dailyScores: DailyScore[] = [];
     
     const today = new Date();
@@ -70,6 +72,35 @@ export class FortuneCalculator {
     }
     
     return dailyScores;
+  }
+
+  private static generateMonthlyScores(
+    baseScores: FortuneScores,
+    category: string
+  ): DailyScore[] {
+    const monthlyScores: DailyScore[] = [];
+    const today = new Date();
+    
+    for (let i = 0; i < 12; i++) {
+      const date = addMonths(startOfMonth(today), i);
+      const dateStr = format(date, "yyyy-MM");
+      
+      // Create variation in monthly scores based on date and category
+      const variation = this.getMonthlyVariation(date, category);
+      const score = Math.max(1, Math.min(100, Math.round(baseScores.average + variation)));
+      
+      const rating = this.getScoreRating(score);
+      const insights = this.getMonthlyInsights(score, category, date);
+      
+      monthlyScores.push({
+        date: dateStr,
+        score,
+        insights,
+        rating,
+      });
+    }
+    
+    return monthlyScores;
   }
 
   private static getDailyVariation(date: Date, category: string): number {
@@ -145,6 +176,73 @@ export class FortuneCalculator {
     const insights = categoryInsights[category] || categoryInsights.life;
     const index = (score + dayOfWeek) % insights.length;
     return insights[index];
+  }
+
+  private static getMonthlyVariation(date: Date, category: string): number {
+    const month = date.getMonth();
+    const categoryModifier = this.getCategoryModifier(category);
+    
+    // Create seasonal patterns for months
+    const seasonalPattern = Math.sin((month / 12) * Math.PI * 2) * 20;
+    const monthlyTrend = Math.cos((month / 6) * Math.PI) * 12;
+    const randomFactor = (Math.sin(month * 2.7) + Math.cos(month * 1.9)) * 10;
+    
+    return Math.round(seasonalPattern + monthlyTrend + randomFactor + categoryModifier);
+  }
+
+  private static getMonthlyInsights(score: number, category: string, date: Date): string {
+    const month = date.getMonth();
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    
+    const categoryInsights: Record<string, string[]> = {
+      money: [
+        "Focus on financial planning and budgeting this month.",
+        "Excellent month for investments and financial growth.",
+        "Be conservative with spending and focus on savings.",
+        "Great opportunities for income diversification.",
+        "Review and optimize your financial portfolio.",
+        "Consider long-term investment strategies.",
+      ],
+      life: [
+        "Perfect time for personal development and growth.",
+        "Focus on health and wellness activities.",
+        "Strengthen family bonds and relationships.",
+        "Embrace new experiences and adventures.",
+        "Create better work-life balance.",
+        "Practice mindfulness and self-reflection.",
+      ],
+      love: [
+        "Month of romantic opportunities and connections.",
+        "Strengthen existing relationships through quality time.",
+        "Express your feelings and communicate openly.",
+        "Focus on self-love and personal growth.",
+        "Heal past relationship wounds.",
+        "Embrace vulnerability in relationships.",
+      ],
+      job: [
+        "Excellent month for career advancement.",
+        "Network and build professional relationships.",
+        "Take on challenging projects and responsibilities.",
+        "Focus on skill development and learning.",
+        "Consider new career opportunities.",
+        "Collaborate effectively with team members.",
+      ],
+      problem: [
+        "Approach challenges with strategic thinking.",
+        "Seek mentorship and guidance from experts.",
+        "Break complex issues into manageable steps.",
+        "Trust your problem-solving abilities.",
+        "Use creativity to find innovative solutions.",
+        "Practice patience and persistence.",
+      ],
+    };
+
+    const insights = categoryInsights[category] || categoryInsights.life;
+    const index = (score + month) % insights.length;
+    return `${monthNames[month]}: ${insights[index]}`;
   }
 
   private static generateInsights(
