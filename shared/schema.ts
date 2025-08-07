@@ -19,7 +19,7 @@ export const fortuneReadings = pgTable("fortune_readings", {
   timespan: text("timespan").notNull(), // week, month, year
   scores: jsonb("scores").notNull(), // { iching: number, astrology: number, tarot: number, numerology: number, runes: number }
   dailyScores: jsonb("daily_scores").notNull(), // Array of { date: string, score: number, insights: string }
-  insights: jsonb("insights").notNull(), // { bestDay: string, challengeDay: string, weeklyAdvice: string }
+  insights: jsonb("insights").notNull(), // { bestDay: string, challengeDay: string, guidance: string }
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -68,7 +68,7 @@ export interface FortuneInsights {
   bestDayDescription: string;
   challengeDay: string;
   challengeDayDescription: string;
-  weeklyAdvice: string;
+  guidance: string;
 }
 
 export interface FortuneResult {

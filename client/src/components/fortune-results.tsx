@@ -226,7 +226,7 @@ export function FortuneResults({ results, onNewReading, onTimespanChange }: Fort
                 </h4>
               </div>
               <p className="text-slate-200 leading-relaxed">
-                {insights.weeklyAdvice}
+                {insights.guidance}
               </p>
             </div>
           </div>
